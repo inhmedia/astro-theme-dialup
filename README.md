@@ -155,7 +155,7 @@ Colours, fonts, spacing and motion are design tokens in `src/styles/tokens.css`.
 
 On every host, use Node 22.23.4 or later. `.nvmrc` pins 24; if your host ignores it, set `NODE_VERSION=24`.
 
-Deploying under a sub-path? Set `base` in `astro.config.mjs`. The theme's own links follow it, but the internal links inside your Markdown (`/journal/…`) are written from the site root, so prefix those yourself.
+**A site in a subfolder:** for an address like `https://example.com/blog/`, add `base: '/blog'` to `astro.config.mjs`. Menus, feeds, the sitemap and the links and images in your Markdown follow it. Links you write as HTML tags don't, so include the folder in those.
 
 ## Removing the credit
 

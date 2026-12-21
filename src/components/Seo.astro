@@ -5,7 +5,7 @@
  */
 import type { ImageMetadata } from 'astro';
 import { excerpt } from '../lib/excerpt';
-import { absoluteUrl, stripBase, withTrailingSlash } from '../lib/paths';
+import { absoluteUrl, assetUrl, stripBase, withTrailingSlash } from '../lib/paths';
 import { type ArticleInfo, buildGraph, type Crumb, type PageType } from '../lib/schema';
 import { site } from '../site.config';
 
@@ -49,7 +49,7 @@ const url = absoluteUrl(path === '/404/' ? '/404.html' : path);
 
 const ogImage =
   typeof image === 'object'
-    ? { url: new URL(image.src, site.url).href, width: image.width, height: image.height, alt: imageAlt }
+    ? { url: assetUrl(image.src), width: image.width, height: image.height, alt: imageAlt }
     : image
       ? { url: absoluteUrl(image), alt: imageAlt }
       : {

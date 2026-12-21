@@ -84,7 +84,7 @@ export const site: SiteConfig = {
   tagline: 'Old computers, brought back. Small web toys, built from scratch.',
   description:
     'The homepage of Wren Halvorsen: restoration notes on old computers, small web toys, a journal, and a page of links worth keeping.',
-  url: 'https://dialup.pixelraider.com',
+  url: 'https://wrensbench.example',
   locale: 'en-US',
   author: {
     name: 'Wren Halvorsen',
