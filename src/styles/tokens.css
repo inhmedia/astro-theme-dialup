@@ -1,0 +1,112 @@
+/* Hallmark · macrostructure: Index-First · tone: earnest homepage, 1999 · anchor hue: 264 (link blue) · theme: custom (Georgia + Verdana) */
+/* Hallmark · nav: N6 masthead, left-aligned with a pipe-separated link row · footer: Ft4 dense colophon · enrichment: generated pixel-art thumbnails (demo only) · motion: marquee, bevel press, copy */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · contrast: pass (40–41) · slop: pass (42–45) · honest: pass (46) · chrome: pass (47) · tokens: pass (48) · responsive: pass (49) · icons: pass (30) · mobile: pass (34, 49, 50–57) */
+
+/*
+  Dialup design tokens. Every colour, font and size in the theme comes from here.
+
+  - Colours are OKLCH. The link colours are the ones Netscape shipped:
+    #0000EE for links and #551A8B for visited links, converted exactly.
+  - The --web-* names are the sixteen colour names from HTML 3.2. Badges and the
+    demo pixel art draw from them (by name, e.g. `web-navy` in site.config.ts).
+    Black and white are softened a touch: no pure extremes.
+  - Georgia and Verdana are system fonts. Matthew Carter drew them for screens
+    in 1996, nothing downloads, and they still read well.
+*/
+
+:root {
+  /* Paper, panel and ink */
+  --color-paper: oklch(97.6% 0.005 255);
+  --color-paper-sunk: oklch(94.8% 0.007 255);
+  --color-silver: oklch(89.5% 0.008 255);
+  --color-silver-hover: oklch(92.5% 0.007 255);
+  --color-silver-hi: oklch(98.8% 0.005 255);
+  --color-silver-lo: oklch(56% 0.012 258);
+  --color-rule: oklch(80% 0.01 258);
+  --color-muted: oklch(43% 0.016 262);
+  --color-ink: oklch(21% 0.02 265);
+
+  /* Links, the 1999 way */
+  --color-link: oklch(42.9% 0.297 264.1); /* #0000EE */
+  --color-visited: oklch(37.8% 0.172 302.2); /* #551A8B */
+  --color-active: oklch(50% 0.2 29.2); /* Netscape's active red, deepened for contrast */
+  --color-focus: var(--color-ink);
+  --color-select-bg: var(--web-navy);
+  --color-select-fg: var(--web-white);
+  --color-new-bg: var(--web-maroon);
+  --color-new-fg: var(--web-white);
+
+  /* The sixteen HTML 3.2 colours */
+  --web-black: oklch(20% 0.012 265);
+  --web-white: oklch(98.8% 0.005 255);
+  --web-gray: oklch(60% 0.005 255);
+  --web-silver: oklch(80.8% 0.005 255);
+  --web-navy: oklch(27.1% 0.188 264.1);
+  --web-blue: oklch(42.9% 0.297 264.1);
+  --web-teal: oklch(54.3% 0.093 194.8);
+  --web-aqua: oklch(90.5% 0.155 194.8);
+  --web-green: oklch(52% 0.177 142.5);
+  --web-lime: oklch(86.6% 0.295 142.5);
+  --web-olive: oklch(58.1% 0.127 109.8);
+  --web-yellow: oklch(96.8% 0.211 109.8);
+  --web-maroon: oklch(37.7% 0.155 29.2);
+  --web-red: oklch(62.8% 0.258 29.2);
+  --web-purple: oklch(42.1% 0.193 328.4);
+  --web-fuchsia: oklch(70.2% 0.322 328.4);
+
+  /* Badge defaults, read by name by src/lib/badge.ts */
+  --badge-bg: var(--web-silver);
+  --badge-fg: var(--web-black);
+  --badge-border: var(--web-black);
+  --badge-tag-bg: var(--web-navy);
+  --badge-tag-fg: var(--web-white);
+
+  /* Demo pixel-art palette, read by scripts/generate-demo-art.mjs */
+  --art-beige: oklch(87% 0.035 85);
+  --art-beige-lo: oklch(72% 0.04 80);
+  --art-beige-hi: oklch(94% 0.025 90);
+  --art-phosphor: oklch(80% 0.19 150);
+
+  /* Type: system screen fonts, plus Silkscreen for tiny labels only */
+  --font-display: Georgia, "Times New Roman", Times, serif;
+  --font-body: Verdana, Geneva, "DejaVu Sans", Tahoma, sans-serif;
+  --font-pixel: var(--font-silkscreen), "Courier New", monospace;
+  --font-code: ui-monospace, Menlo, Consolas, "Courier New", monospace;
+
+  /* Major-third scale. Verdana runs large, so 1rem body reads like 17px elsewhere. */
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.25rem;
+  --text-lg: 1.5625rem;
+  --text-xl: clamp(1.75rem, 1.25rem + 2vw, 2.4414rem);
+  /* Silkscreen is drawn on an 8px grid: 16px keeps every pixel whole. */
+  --text-pixel: 1rem;
+  --leading-tight: 1.15;
+  --leading-body: 1.6;
+
+  /* 4pt spacing */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+
+  /* Lines and layout */
+  --rule-hair: 1px;
+  --bevel: 2px;
+  --page-max: 66rem;
+  --measure: 66ch;
+  --sidebar: 19rem;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  --z-skip: 10;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 100ms;
+  --dur-short: 200ms;
+}

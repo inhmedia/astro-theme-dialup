@@ -1,0 +1,159 @@
+---
+/**
+ * The homepage, Index-First: a short welcome, then the site as a set of
+ * lists (What's new, journal, projects) beside a sidebar of homepage
+ * furniture (Link to me, the webring, elsewhere).
+ * The welcome text lives in src/content/pages/home.md.
+ */
+import { render } from 'astro:content';
+import LinkToMe from '../components/LinkToMe.astro';
+import Webring from '../components/Webring.astro';
+import WhatsNew from '../components/WhatsNew.astro';
+import Base from '../layouts/Base.astro';
+import { getJournal, getPage, getProjects, getUpdates } from '../lib/content';
+import { formatDate, isoDate } from '../lib/format';
+import { withBase } from '../lib/paths';
+import { site } from '../site.config';
+
+const page = await getPage('home');
+const { Content } = await render(page);
+const updates = (await getUpdates()).slice(0, 6);
+const posts = (await getJournal()).slice(0, 4);
+const projects = await getProjects();
+---
+
+<Base title={page.data.title} description={page.data.description} body={page.body} noindex={page.data.noindex}>
+  <div class="wrap">
+    <div class="home-intro">
+      <h1>{page.data.heading ?? page.data.title}</h1>
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+
+    <div class="home-grid">
+      <div class="home-main">
+        <section aria-labelledby="whats-new">
+          <h2 id="whats-new" class="section-head">What’s new</h2>
+          <WhatsNew entries={updates} />
+          <p class="more"><a href={withBase('/new/')}>The full log</a></p>
+        </section>
+
+        <section aria-labelledby="from-the-journal">
+          <h2 id="from-the-journal" class="section-head">From the journal</h2>
+          <ul class="index-list">
+            {
+              posts.map((post) => (
+                <li>
+                  <a href={withBase(`/journal/${post.id}/`)}>{post.data.title}</a>
+                  <time class="meta" datetime={isoDate(post.data.pubDate)}>
+                    {formatDate(post.data.pubDate)}
+                  </time>
+                  {post.data.description && <p class="meta">{post.data.description}</p>}
+                </li>
+              ))
+            }
+          </ul>
+          <p class="more">
+            <a href={withBase('/journal/')}>All journal entries</a>
+            <span aria-hidden="true">·</span>
+            <a href={withBase('/rss.xml')}>RSS feed</a>
+          </p>
+        </section>
+
+        <section aria-labelledby="my-projects">
+          <h2 id="my-projects" class="section-head">My projects</h2>
+          <ul class="index-list">
+            {
+              projects.map((project) => (
+                <li>
+                  <a href={withBase(`/projects/${project.id}/`)}>{project.data.title}</a>
+                  <span class="meta">{project.data.year}</span>
+                  <p class="meta">{project.data.description}</p>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="more"><a href={withBase('/projects/')}>Projects, with pictures</a></p>
+        </section>
+      </div>
+
+      <aside class="home-side" aria-label="About this homepage">
+        <LinkToMe />
+        <Webring />
+        <section class="panel elsewhere" aria-labelledby="elsewhere">
+          <h2 id="elsewhere">Elsewhere</h2>
+          <ul>
+            {
+              site.author.email && (
+                <li>
+                  E-mail: <a href={`mailto:${site.author.email}`}>{site.author.email}</a>
+                </li>
+              )
+            }
+            <li>
+              Journal: <a href={withBase('/rss.xml')}>RSS feed</a>
+            </li>
+            {
+              site.social.map((s) => (
+                <li>
+                  {s.label}: <a href={s.url}>{new URL(s.url).host}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .home-intro {
+    max-width: var(--measure);
+    margin-bottom: var(--space-xl);
+  }
+
+  .home-intro h1 {
+    margin-bottom: var(--space-sm);
+  }
+
+  .home-grid {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .home-main {
+    display: grid;
+    align-content: start;
+    gap: var(--space-xl);
+    min-width: 0;
+  }
+
+  .home-side {
+    display: grid;
+    align-content: start;
+    gap: var(--space-md);
+    min-width: 0;
+  }
+
+  @media (min-width: 56rem) {
+    .home-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, var(--sidebar));
+      align-items: start;
+    }
+  }
+
+  .elsewhere ul {
+    display: grid;
+    gap: var(--space-3xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+  }
+
+  .elsewhere a {
+    overflow-wrap: anywhere;
+  }
+</style>

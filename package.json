@@ -1,0 +1,35 @@
+{
+  "name": "dialup",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dialup: a free 1999-style personal homepage theme for Astro, by PixelRaider.",
+  "license": "MIT",
+  "author": "PixelRaider (Ian Howells)",
+  "homepage": "https://pixelraider.com/themes/dialup/",
+  "keywords": ["astro", "astro-theme", "90s", "retro", "personal-website", "portfolio", "homepage", "webring", "88x31"],
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev --port 4324",
+    "build": "astro build",
+    "preview": "astro preview --port 4324",
+    "check": "astro check",
+    "art": "node scripts/generate-demo-art.mjs",
+    "og": "node scripts/generate-demo-art.mjs og",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "^0.5.0",
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.2",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,92 @@
+---
+/**
+ * Site masthead: name, tagline, a pipe-separated link row, an engraved rule,
+ * and (if enabled) the What's new marquee.
+ */
+import { stripBase, withBase, withTrailingSlash } from '../lib/paths';
+import { site } from '../site.config';
+import Marquee from './Marquee.astro';
+
+const path = withTrailingSlash(stripBase(Astro.url.pathname));
+const state = (href: string): 'page' | 'true' | undefined => {
+  if (path === href) return 'page';
+  if (href !== '/' && path.startsWith(href)) return 'true';
+  return undefined;
+};
+---
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="masthead__name"><a href={withBase('/')} rel="home">{site.title}</a></p>
+    <p class="masthead__tagline">{site.tagline}</p>
+    <nav class="masthead__nav sep-row" aria-label="Main">
+      <ul>
+        {
+          site.nav.map((item) => (
+            <li>
+              <a href={withBase(item.href)} aria-current={state(item.href)}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+  <div class="rule masthead__rule" aria-hidden="true"></div>
+  {site.marquee.enabled && <Marquee />}
+</header>
+
+<style>
+  .masthead {
+    padding-top: var(--space-md);
+  }
+
+  .masthead__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+  }
+
+  .masthead__name a,
+  .masthead__name a:visited {
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .masthead__name a:hover {
+    text-decoration-line: underline;
+  }
+
+  .masthead__tagline {
+    margin: var(--space-3xs) 0 0;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .masthead__nav {
+    margin-top: calc(var(--space-xs) - var(--space-3xs));
+    font-size: var(--text-sm);
+  }
+
+  .masthead__nav a {
+    display: inline-block;
+    padding-block: var(--space-3xs);
+  }
+
+  .masthead__nav a[aria-current='page'],
+  .masthead__nav a[aria-current='true'] {
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  .masthead__nav a[aria-current='page'] {
+    text-decoration: none;
+  }
+
+  .masthead__rule {
+    margin: var(--space-xs) 0 0;
+  }
+</style>

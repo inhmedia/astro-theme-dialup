@@ -1,0 +1,30 @@
+---
+/** About me. The text lives in src/content/pages/about.md. */
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getPage } from '../lib/content';
+
+const page = await getPage('about');
+const { Content } = await render(page);
+---
+
+<Base
+  title={page.data.title}
+  description={page.data.description}
+  body={page.body}
+  noindex={page.data.noindex}
+  pageType="ProfilePage"
+>
+  <div class="wrap">
+    <h1>{page.data.heading ?? page.data.title}</h1>
+    <div class="prose about">
+      <Content />
+    </div>
+  </div>
+</Base>
+
+<style>
+  .about {
+    margin-top: var(--space-md);
+  }
+</style>

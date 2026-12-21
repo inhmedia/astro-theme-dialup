@@ -1,0 +1,71 @@
+---
+/** One journal post. */
+import { render } from 'astro:content';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PrevNext from '../../components/PrevNext.astro';
+import Base from '../../layouts/Base.astro';
+import { getJournal, neighbours } from '../../lib/content';
+import { formatDate, isoDate } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const posts = await getJournal();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, heading, description, pubDate, updatedDate, tags, image, imageAlt, noindex } = post.data;
+const { prev, next } = neighbours(await getJournal(), post.id);
+const link = (p?: typeof prev) => (p ? { title: p.data.title, href: `/journal/${p.id}/` } : undefined);
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Journal', path: '/journal/' },
+  { name: title, path: `/journal/${post.id}/` },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  body={post.body}
+  image={image}
+  imageAlt={imageAlt}
+  noindex={noindex}
+  article={{ type: 'BlogPosting', published: pubDate, modified: updatedDate, keywords: tags }}
+  breadcrumbs={crumbs}
+>
+  <div class="wrap">
+    <Breadcrumbs crumbs={crumbs} />
+    <article>
+      <header class="post__head">
+        <h1>{heading ?? title}</h1>
+        <p class="meta">
+          Posted <time datetime={isoDate(pubDate)}>{formatDate(pubDate, 'long')}</time>
+          {
+            updatedDate && (
+              <>
+                {' '}· Updated <time datetime={isoDate(updatedDate)}>{formatDate(updatedDate, 'long')}</time>
+              </>
+            )
+          }
+          {tags.length > 0 && <> · Filed under {tags.join(', ')}</>}
+        </p>
+      </header>
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+    <PrevNext label="More from the journal" prev={link(prev)} next={link(next)} />
+  </div>
+</Base>
+
+<style>
+  .post__head {
+    max-width: var(--measure);
+    margin-bottom: var(--space-lg);
+  }
+
+  .post__head .meta {
+    margin-top: var(--space-xs);
+  }
+</style>

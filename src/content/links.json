@@ -1,0 +1,137 @@
+[
+  {
+    "id": "restoration",
+    "title": "Restoration and repair",
+    "intro": "Background reading for anyone about to open up an old machine.",
+    "items": [
+      {
+        "title": "Capacitor plague",
+        "url": "https://en.wikipedia.org/wiki/Capacitor_plague",
+        "note": "Why so many boards from the early 2000s bulge, leak and die."
+      },
+      {
+        "title": "Electrolytic capacitor",
+        "url": "https://en.wikipedia.org/wiki/Electrolytic_capacitor",
+        "note": "How the part that fails most often actually works."
+      },
+      {
+        "title": "Soldering",
+        "url": "https://en.wikipedia.org/wiki/Soldering",
+        "note": "A sober overview, including the safety section people skip."
+      },
+      {
+        "title": "Retrocomputing",
+        "url": "https://en.wikipedia.org/wiki/Retrocomputing",
+        "note": "A fair map of the hobby, and a good rabbit hole of related articles."
+      }
+    ]
+  },
+  {
+    "id": "archives",
+    "title": "Archives and manuals",
+    "intro": "Where old software and paperwork go to be kept, not just stored.",
+    "items": [
+      {
+        "title": "Internet Archive: software library",
+        "url": "https://archive.org/details/software",
+        "note": "Disk images and installers, many of them runnable in the browser."
+      },
+      {
+        "title": "Internet Archive: manuals",
+        "url": "https://archive.org/details/manuals",
+        "note": "Scanned manuals. I check here before guessing at a jumper setting."
+      },
+      {
+        "title": "Wayback Machine",
+        "url": "https://web.archive.org/",
+        "note": "Old versions of web pages, including plenty of homepages like this one."
+      },
+      {
+        "title": "Floppy disk",
+        "url": "https://en.wikipedia.org/wiki/Floppy_disk",
+        "note": "Formats, densities and why your drive can’t read that other disk."
+      }
+    ]
+  },
+  {
+    "id": "old-web",
+    "title": "The old web",
+    "intro": "The history behind the buttons, rings and counters.",
+    "items": [
+      {
+        "title": "Webring",
+        "url": "https://en.wikipedia.org/wiki/Webring",
+        "note": "How sites linked into loops before search engines got good."
+      },
+      {
+        "title": "GeoCities",
+        "url": "https://en.wikipedia.org/wiki/GeoCities",
+        "note": "Where a great many first homepages lived, until it closed in 2009."
+      },
+      {
+        "title": "Web banner",
+        "url": "https://en.wikipedia.org/wiki/Web_banner",
+        "note": "The ad sizes that gave us the 88×31 button."
+      },
+      {
+        "title": "Web counter",
+        "url": "https://en.wikipedia.org/wiki/Web_counter",
+        "note": "Why there isn’t one on this site."
+      },
+      {
+        "title": "Link rot",
+        "url": "https://en.wikipedia.org/wiki/Link_rot",
+        "note": "The reason I check this page every few months."
+      }
+    ]
+  },
+  {
+    "id": "making-pages",
+    "title": "Making web pages",
+    "intro": "Reference I keep open while working on this site.",
+    "items": [
+      {
+        "title": "MDN: HTML",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+        "note": "The reference for every element, with browser support notes."
+      },
+      {
+        "title": "W3C Markup Validation Service",
+        "url": "https://validator.w3.org/",
+        "note": "Still the quickest way to find the tag you forgot to close."
+      },
+      {
+        "title": "Web Content Accessibility Guidelines",
+        "url": "https://www.w3.org/WAI/standards-guidelines/wcag/",
+        "note": "What a page needs so everyone can use it."
+      },
+      {
+        "title": "Ordered dithering",
+        "url": "https://en.wikipedia.org/wiki/Ordered_dithering",
+        "note": "The trick behind Dither Booth and every thumbnail on this site."
+      }
+    ]
+  },
+  {
+    "id": "reading",
+    "title": "Reading",
+    "intro": "Longer things, for evenings when nothing on the bench needs me.",
+    "items": [
+      {
+        "title": "As We May Think",
+        "url": "https://en.wikipedia.org/wiki/As_We_May_Think",
+        "note": "Vannevar Bush’s 1945 essay imagining linked documents, decades early."
+      },
+      {
+        "title": "Hypertext",
+        "url": "https://en.wikipedia.org/wiki/Hypertext",
+        "note": "Where the idea of a link came from."
+      },
+      {
+        "title": "Project Gutenberg",
+        "url": "https://www.gutenberg.org/",
+        "note": "Free public-domain books, in plain formats that will outlast us all."
+      }
+    ]
+  }
+]

@@ -1,0 +1,535 @@
+/*
+  Dialup base styles. Every value comes from tokens.css.
+  The vocabulary is the 1999 browser's own: underlined blue links that turn
+  purple once visited, engraved <hr> rules, bevelled buttons and tables.
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  overflow-x: clip;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A long web address breaks at the edge of a narrow screen instead of running
+   off it. break-word, not anywhere, so tables keep their width and scroll. */
+main {
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: normal;
+  line-height: var(--leading-tight);
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-xl);
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: var(--text-lg);
+}
+
+h3,
+h4 {
+  font-size: var(--text-md);
+}
+
+p {
+  margin: 0 0 var(--space-sm);
+}
+
+/* Links: the defaults every browser shipped in 1999. */
+a {
+  color: var(--color-link);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+a:visited {
+  color: var(--color-visited);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:active {
+  color: var(--color-active);
+}
+
+/* The old dotted focus rectangle, drawn thick enough to see. Never animated. */
+:focus-visible {
+  outline: 2px dotted var(--color-focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-select-bg);
+  color: var(--color-select-fg);
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+iframe {
+  max-width: 100%;
+}
+
+/* The engraved rule Netscape drew for a bare <hr>. */
+hr,
+.rule {
+  height: 0;
+  margin: var(--space-lg) 0;
+  border: 0;
+  border-top: var(--rule-hair) solid var(--color-silver-lo);
+  border-bottom: var(--rule-hair) solid var(--color-silver-hi);
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-code);
+  font-size: var(--text-sm);
+}
+
+/* Layout */
+.wrap {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-2xs);
+  left: var(--space-2xs);
+  z-index: var(--z-skip);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* Small grey metadata lines: dates, years, hostnames. */
+.meta {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+/* Silkscreen labels. Only for tiny stamps, never for reading text. */
+.stamp {
+  display: inline-block;
+  font-family: var(--font-pixel);
+  font-size: var(--text-pixel);
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Whole-pixel padding keeps the chip's letters on the pixel grid. */
+.stamp--new {
+  padding: var(--space-3xs) var(--space-3xs) calc(var(--space-3xs) - var(--rule-hair));
+  background: var(--color-new-bg);
+  color: var(--color-new-fg);
+}
+
+/* Bevelled buttons, as every form control looked in 1999. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3xs);
+  min-height: 2.25rem;
+  padding: var(--space-3xs) var(--space-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--color-ink);
+  background: var(--color-silver);
+  border: var(--bevel) solid;
+  border-color: var(--color-silver-hi) var(--color-silver-lo) var(--color-silver-lo) var(--color-silver-hi);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+
+.button:visited {
+  color: var(--color-ink);
+}
+
+.button:hover {
+  background: var(--color-silver-hover);
+}
+
+/* Pressed or switched on: the bevel flips to sunken. Instant, no transition. */
+.button:active,
+.button[aria-pressed='true'],
+.button:has(input:checked) {
+  border-color: var(--color-silver-lo) var(--color-silver-hi) var(--color-silver-hi) var(--color-silver-lo);
+  color: var(--color-ink);
+}
+
+/* While held down, the button drops one pixel. */
+.button:active {
+  transform: translate(1px, 1px);
+}
+
+.button:has(input:focus-visible) {
+  outline: 2px dotted var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Greyed out, the way a disabled button looked: dimmer, flat, not clickable. */
+.button:disabled,
+.button[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: var(--color-silver);
+  border-color: var(--color-silver-hi) var(--color-silver-lo) var(--color-silver-lo) var(--color-silver-hi);
+  transform: none;
+}
+
+@media (pointer: coarse) {
+  .button {
+    min-height: 2.75rem;
+  }
+}
+
+/* A raised silver panel, like a table cell with border="1". */
+.panel {
+  padding: var(--space-sm);
+  background: var(--color-silver);
+  border: var(--rule-hair) solid;
+  border-color: var(--color-silver-hi) var(--color-silver-lo) var(--color-silver-lo) var(--color-silver-hi);
+}
+
+.panel > :last-child {
+  margin-bottom: 0;
+}
+
+.panel h2 {
+  margin-bottom: var(--space-2xs);
+  font-size: var(--text-md);
+}
+
+/* A row of 88x31 badges inside Markdown/MDX. */
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+}
+
+/* Section headings on index pages: a heading over a hairline. */
+.section-head {
+  margin-bottom: var(--space-sm);
+  padding-bottom: var(--space-3xs);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+/*
+ * A wrapping row of links with a separator between each, like
+ * "Home | About me | Projects". Every item carries a leading separator; the
+ * list is pulled left by one separator's width and the wrapper clips it, so
+ * a row never starts with a stray "|". The wrapper's padding keeps focus
+ * rings inside the clip.
+ */
+.sep-row {
+  overflow: hidden;
+  padding: var(--space-3xs);
+  margin-inline: calc(-1 * var(--space-3xs));
+}
+
+.sep-row > ul {
+  --sep-width: 1.5em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin: 0 0 0 calc(-1 * var(--sep-width));
+  padding: 0;
+  list-style: none;
+}
+
+/* Labels move to the next row whole. One too long for the row by itself wraps. */
+.sep-row li {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sep-row li::before {
+  content: "|";
+  content: "|" / "";
+  flex: none;
+  width: var(--sep-width);
+  text-align: center;
+  color: var(--color-silver-lo);
+}
+
+.sep-row--dots li::before {
+  content: "·";
+  content: "·" / "";
+  color: inherit;
+}
+
+/* Index lists: the homepage, journal and What's new pages are mostly these. */
+.index-list {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.index-list li > .meta:not(p) {
+  margin-inline-start: var(--space-2xs);
+  white-space: nowrap;
+}
+
+.index-list p.meta {
+  margin-top: var(--space-3xs);
+}
+
+/* "More" links under a list */
+.more {
+  margin: var(--space-sm) 0 0;
+  font-size: var(--text-sm);
+}
+
+.more a {
+  white-space: nowrap;
+}
+
+.more span {
+  margin-inline: var(--space-2xs);
+  color: var(--color-muted);
+}
+
+/* An intro paragraph under a page's H1 */
+.lede {
+  max-width: var(--measure);
+  margin: var(--space-xs) 0 var(--space-xl);
+}
+
+/* Without an intro, the list itself stands clear of the H1. */
+.wrap > h1 + :is(section, ul, nav) {
+  margin-top: var(--space-xl);
+}
+
+/* Breadcrumb-style "back" rows and prev/next rows */
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2xs);
+  margin: 0 0 var(--space-sm);
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.crumbs li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.crumbs li + li::before {
+  content: "›";
+  content: "›" / "";
+  margin-inline-end: var(--space-2xs);
+  color: var(--color-muted);
+}
+
+/* Long-form text: journal posts, project write-ups, About. */
+.prose {
+  max-width: var(--measure);
+}
+
+.prose > * + * {
+  margin-top: var(--space-sm);
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose pre,
+.prose table,
+.prose figure {
+  margin-bottom: 0;
+}
+
+.prose h2 {
+  margin-top: var(--space-xl);
+  font-size: var(--text-lg);
+}
+
+.prose h3 {
+  margin-top: var(--space-lg);
+  font-size: var(--text-md);
+}
+
+.prose h2 + *,
+.prose h3 + * {
+  margin-top: var(--space-2xs);
+}
+
+.prose ul,
+.prose ol {
+  padding-inline-start: var(--space-md);
+}
+
+.prose li + li {
+  margin-top: var(--space-3xs);
+}
+
+.prose blockquote {
+  margin-inline: var(--space-md) 0;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+.prose blockquote p {
+  margin: 0;
+}
+
+/* <pre> as a sunken field, like a <textarea>. */
+.prose pre {
+  max-width: 100%;
+  padding: var(--space-xs) var(--space-sm);
+  overflow-x: auto;
+  line-height: 1.5;
+  background: var(--color-paper-sunk);
+  border: var(--bevel) solid;
+  border-color: var(--color-silver-lo) var(--color-silver-hi) var(--color-silver-hi) var(--color-silver-lo);
+  tab-size: 2;
+}
+
+.prose :not(pre) > code {
+  padding: 0 var(--space-3xs);
+  background: var(--color-paper-sunk);
+  border: var(--rule-hair) solid var(--color-rule);
+}
+
+/* Tables with border="1" cellspacing="2": raised outside, sunken cells. */
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: separate;
+  border-spacing: 2px;
+  font-size: var(--text-sm);
+  background: var(--color-silver);
+  border: var(--rule-hair) solid;
+  border-color: var(--color-silver-hi) var(--color-silver-lo) var(--color-silver-lo) var(--color-silver-hi);
+}
+
+.prose th,
+.prose td {
+  padding: var(--space-3xs) var(--space-2xs);
+  text-align: start;
+  vertical-align: top;
+  background: var(--color-paper);
+  border: var(--rule-hair) solid;
+  border-color: var(--color-silver-lo) var(--color-silver-hi) var(--color-silver-hi) var(--color-silver-lo);
+}
+
+.prose th {
+  background: var(--color-silver);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.prose img {
+  border: var(--rule-hair) solid var(--color-rule);
+}
+
+.prose figure {
+  margin-inline: 0;
+}
+
+.prose figcaption {
+  margin-top: var(--space-2xs);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.prose hr {
+  margin-block: var(--space-xl);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .masthead nav,
+  .marquee,
+  .site-footer .badges,
+  .skip-link {
+    display: none;
+  }
+}

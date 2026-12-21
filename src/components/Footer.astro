@@ -1,0 +1,67 @@
+---
+/**
+ * Footer: the badge wall and a short colophon with "Last updated",
+ * the feeds, and the theme credit (remove it with `credit: false`).
+ */
+import { getLastUpdated } from '../lib/content';
+import { formatDate, isoDate } from '../lib/format';
+import { withBase } from '../lib/paths';
+import { site } from '../site.config';
+import BadgeWall from './BadgeWall.astro';
+
+const lastUpdated = await getLastUpdated();
+const year = (lastUpdated ?? new Date()).getUTCFullYear();
+---
+
+<footer class="site-footer">
+  <div class="rule" aria-hidden="true"></div>
+  <div class="wrap site-footer__inner">
+    <BadgeWall badges={site.badges} label="Badges" />
+    <p class="site-footer__colophon">
+      {
+        lastUpdated && (
+          <>
+            Last updated <time datetime={isoDate(lastUpdated)}>{formatDate(lastUpdated, 'long')}</time>.{' '}
+          </>
+        )
+      }
+      Best viewed with any browser, at any size.
+    </p>
+    <div class="sep-row sep-row--dots site-footer__links">
+      <ul>
+        <li>© {year} {site.organization?.name ?? site.author.name}</li>
+        <li><a href={withBase('/new/')}>What’s new</a></li>
+        <li><a href={withBase('/rss.xml')}>RSS</a></li>
+        <li><a href={withBase('/llms.txt')}>llms.txt</a></li>
+        <li><a href={withBase('/sitemap-index.xml')}>Sitemap</a></li>
+        {
+          site.credit && (
+            <li>
+              <a href="https://pixelraider.com/themes/dialup/">Theme: Dialup by PixelRaider</a>
+            </li>
+          )
+        }
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .site-footer > .rule {
+    margin: 0;
+  }
+
+  .site-footer__inner {
+    padding-block: var(--space-lg) var(--space-xl);
+  }
+
+  .site-footer__colophon {
+    margin: var(--space-md) 0 calc(var(--space-2xs) - var(--space-3xs));
+  }
+
+</style>

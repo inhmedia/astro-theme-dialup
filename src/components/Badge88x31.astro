@@ -1,0 +1,65 @@
+---
+/**
+ * One 88x31 badge. Generated badges are crisp inline SVG drawn from config;
+ * set `image` to use your own GIF or PNG from public/ instead.
+ *
+ *   <Badge88x31 badge={{ label: 'MADE WITH', sublabel: 'ASTRO', colors: { bg: 'web-navy', fg: 'web-yellow' } }} />
+ */
+import { type BadgeConfig, BADGE_HEIGHT, BADGE_WIDTH, badgeAlt, renderBadgeSvg } from '../lib/badge';
+import { withBase } from '../lib/paths';
+import { tokens } from '../lib/tokens';
+
+interface Props {
+  badge: BadgeConfig;
+  /** Set false to show the badge without its link. */
+  linked?: boolean;
+}
+
+const { badge, linked = true } = Astro.props;
+const alt = badgeAlt(badge);
+const href = linked && badge.href ? withBase(badge.href) : undefined;
+const svg = badge.image
+  ? undefined
+  : renderBadgeSvg(badge, tokens, { attrs: { role: 'img', 'aria-label': alt, focusable: 'false' } });
+const Tag = href ? 'a' : 'span';
+---
+
+<Tag class="badge" href={href}>
+  {
+    svg ? (
+      <Fragment set:html={svg} />
+    ) : (
+      <img
+        src={withBase(badge.image!)}
+        width={BADGE_WIDTH}
+        height={BADGE_HEIGHT}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+      />
+    )
+  }
+</Tag>
+
+<style>
+  .badge {
+    display: inline-block;
+    flex: none;
+    width: 88px;
+    height: 31px;
+    line-height: 0;
+    vertical-align: middle;
+  }
+
+  .badge :global(svg),
+  .badge img {
+    width: 88px;
+    height: 31px;
+    max-width: none;
+    image-rendering: pixelated;
+  }
+
+  a.badge:hover {
+    opacity: 0.85;
+  }
+</style>

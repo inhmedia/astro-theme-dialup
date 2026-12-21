@@ -1,0 +1,112 @@
+---
+/** The Links page: curated categories from src/content/links.json. */
+import Base from '../layouts/Base.astro';
+import { getLinkCategories } from '../lib/content';
+import { withBase } from '../lib/paths';
+
+const categories = await getLinkCategories();
+const host = (url: string) => new URL(url).host.replace(/^www\./, '');
+---
+
+<Base
+  title="Links"
+  description="Hand-picked links on old computers, archives, the early web and making web pages, each with a one-line note."
+  pageType="CollectionPage"
+>
+  <div class="wrap links">
+    <h1>Links</h1>
+    <p class="lede">
+      Places worth your time, each with a note on why. I check them every few months. If one has broken, <a
+        href={withBase('/contact/')}>tell me</a
+      >.
+    </p>
+
+    <nav class="links__toc" aria-label="Link categories">
+      <span class="meta">Jump to:</span>
+      <div class="sep-row">
+        <ul>
+          {
+            categories.map((cat) => (
+              <li>
+                <a href={`#${cat.id}`}>{cat.data.title}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </nav>
+
+    {
+      categories.map((cat) => (
+        <section id={cat.id} aria-labelledby={`${cat.id}-heading`}>
+          <h2 id={`${cat.id}-heading`} class="section-head">
+            {cat.data.title}
+          </h2>
+          {cat.data.intro && <p class="meta links__intro">{cat.data.intro}</p>}
+          <ul class="links__list">
+            {cat.data.items.map((item) => (
+              <li>
+                <a href={item.url}>{item.title}</a>
+                <span class="meta links__host">{host(item.url)}</span>
+                <p>{item.note}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .links section {
+    max-width: var(--measure);
+    margin-top: var(--space-xl);
+    scroll-margin-top: var(--space-md);
+  }
+
+  .links__toc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-3xs) var(--space-2xs);
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--text-sm);
+    background: var(--color-silver);
+    border: var(--rule-hair) solid;
+    border-color: var(--color-silver-hi) var(--color-silver-lo) var(--color-silver-lo) var(--color-silver-hi);
+  }
+
+  .links__toc .sep-row {
+    flex: 1 1 12rem;
+    margin-block: calc(-1 * var(--space-3xs));
+  }
+
+  .links__intro {
+    margin-bottom: var(--space-sm);
+  }
+
+  .links__list {
+    display: grid;
+    gap: var(--space-sm);
+    margin: 0;
+    padding-inline-start: var(--space-md);
+    list-style: square;
+  }
+
+  .links__list li::marker {
+    color: var(--color-silver-lo);
+  }
+
+  /* Stays whole on the next line, and breaks only when it's wider than that. */
+  .links__host {
+    display: inline-block;
+    max-width: calc(100% - var(--space-2xs));
+    margin-inline-start: var(--space-2xs);
+    overflow-wrap: anywhere;
+  }
+
+  .links__list p {
+    margin: var(--space-3xs) 0 0;
+  }
+</style>

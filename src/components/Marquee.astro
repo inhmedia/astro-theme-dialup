@@ -1,0 +1,130 @@
+---
+/**
+ * The What's new marquee. It scrolls the way <marquee> did, right to left,
+ * but it pauses under the pointer, stops and becomes a plain list when
+ * anything inside it has keyboard focus or "Stop" is checked, and never moves
+ * at all under prefers-reduced-motion. No JavaScript.
+ */
+import { formatDate, inlineLinks, isoDate } from '../lib/format';
+import { getUpdates } from '../lib/content';
+import { withBase } from '../lib/paths';
+import { site } from '../site.config';
+
+const updates = (await getUpdates()).slice(0, site.marquee.items);
+// Speed stays roughly constant whatever the length: about 0.2s per character.
+const length = updates.reduce((n, u) => n + u.data.text.length + 16, 0);
+const duration = `${Math.min(70, Math.max(20, Math.round(length * 0.2)))}s`;
+---
+
+{
+  updates.length > 0 && (
+    <section class="marquee" aria-label="What’s new">
+      <div class="wrap marquee__inner">
+        <span class="stamp stamp--new" aria-hidden="true">
+          New
+        </span>
+        <div class="marquee__window">
+          <ul class="marquee__track" style={`--marquee-duration: ${duration}`}>
+            {updates.map((u) => (
+              <li>
+                <time datetime={isoDate(u.data.date)}>{formatDate(u.data.date)}</time>
+                <span set:html={inlineLinks(u.data.text, withBase)} />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <label class="button marquee__toggle">
+          <input type="checkbox" class="visually-hidden" />
+          Stop
+        </label>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .marquee {
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+    font-size: var(--text-sm);
+  }
+
+  .marquee__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding-block: var(--space-2xs);
+  }
+
+  .marquee__window {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .marquee__track {
+    display: flex;
+    gap: var(--space-xl);
+    width: max-content;
+    margin: 0;
+    padding: 0 0 0 100%;
+    list-style: none;
+    white-space: nowrap;
+    animation: marquee var(--marquee-duration) linear infinite;
+    /* Start part-way through, so the first item is already in view on load. */
+    animation-delay: calc(var(--marquee-duration) * -0.2);
+  }
+
+  .marquee__track time {
+    margin-inline-end: var(--space-2xs);
+    font-weight: 700;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  /* Hover pauses in place. */
+  .marquee__window:hover .marquee__track {
+    animation-play-state: paused;
+  }
+
+  /* Keyboard focus or "Stop": no motion, everything readable as a list. */
+  .marquee:focus-within .marquee__track,
+  .marquee:has(.marquee__toggle input:checked) .marquee__track {
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-lg);
+    width: auto;
+    padding: 0;
+    white-space: normal;
+    animation: none;
+  }
+
+  .marquee__toggle {
+    flex: none;
+    min-height: 1.75rem;
+    padding-block: 0;
+  }
+
+  @media (pointer: coarse) {
+    .marquee__toggle {
+      min-height: 2.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track {
+      flex-wrap: wrap;
+      gap: var(--space-3xs) var(--space-lg);
+      width: auto;
+      padding: 0;
+      white-space: normal;
+      animation: none;
+    }
+
+    .marquee__toggle {
+      display: none;
+    }
+  }
+</style>

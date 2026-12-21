@@ -1,0 +1,82 @@
+---
+/** Older / newer links at the foot of a post or project page. */
+import { withBase } from '../lib/paths';
+
+interface Link {
+  title: string;
+  href: string;
+}
+
+interface Props {
+  label: string;
+  prev?: Link;
+  next?: Link;
+  prevLabel?: string;
+  nextLabel?: string;
+}
+
+const { label, prev, next, prevLabel = 'Older', nextLabel = 'Newer' } = Astro.props;
+---
+
+{
+  (prev || next) && (
+    <nav class="prevnext" aria-label={label}>
+      <ul>
+        {prev && (
+          <li class="prevnext__prev">
+            <span class="meta">« {prevLabel}</span>
+            <a href={withBase(prev.href)} rel="prev">
+              {prev.title}
+            </a>
+          </li>
+        )}
+        {next && (
+          <li class="prevnext__next">
+            <span class="meta">{nextLabel} »</span>
+            <a href={withBase(next.href)} rel="next">
+              {next.title}
+            </a>
+          </li>
+        )}
+      </ul>
+    </nav>
+  )
+}
+
+<style>
+  .prevnext {
+    max-width: var(--measure);
+    margin-top: var(--space-xl);
+    padding-top: var(--space-sm);
+    border-top: var(--rule-hair) solid var(--color-rule);
+  }
+
+  ul {
+    display: grid;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3xs);
+    min-width: 0;
+  }
+
+  .prevnext__next {
+    text-align: end;
+  }
+
+  @media (min-width: 36rem) {
+    ul {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .prevnext__next {
+      grid-column: 2;
+    }
+  }
+</style>

@@ -1,0 +1,74 @@
+---
+/** The dated "What's new" log. The newest line gets a NEW stamp. */
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, inlineLinks, isoDate } from '../lib/format';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  entries: CollectionEntry<'updates'>[];
+  /** Mark the first entry as new. */
+  markNewest?: boolean;
+}
+
+const { entries, markNewest = true } = Astro.props;
+---
+
+<ol class="log">
+  {
+    entries.map((entry, i) => (
+      <li class="log__row">
+        <time class="log__date" datetime={isoDate(entry.data.date)}>
+          {formatDate(entry.data.date)}
+        </time>
+        <p class="log__text">
+          <Fragment set:html={inlineLinks(entry.data.text, withBase)} />
+          {markNewest && i === 0 && <span class="stamp stamp--new">New</span>}
+        </p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .log {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .log__row {
+    display: grid;
+    gap: 0 var(--space-sm);
+    padding-block: var(--space-2xs);
+    border-top: var(--rule-hair) dotted var(--color-rule);
+  }
+
+  .log__row:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .log__date {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+
+  .log__text {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .log__text .stamp {
+    margin-inline-start: var(--space-2xs);
+    vertical-align: 0.1em;
+  }
+
+  @media (min-width: 34rem) {
+    .log__row {
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      align-items: baseline;
+    }
+  }
+</style>

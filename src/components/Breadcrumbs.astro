@@ -1,0 +1,29 @@
+---
+/** Visible breadcrumb trail. The JSON-LD version comes from Seo.astro. */
+import type { Crumb } from '../lib/schema';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  crumbs: Crumb[];
+}
+
+const { crumbs } = Astro.props;
+const last = crumbs.length - 1;
+---
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    {
+      crumbs.map((crumb, i) => (
+        <li>{i === last ? <span aria-current="page">{crumb.name}</span> : <a href={withBase(crumb.path)}>{crumb.name}</a>}</li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  /* The current page, greyed: it isn't a link. */
+  li:last-child {
+    color: var(--color-muted);
+  }
+</style>

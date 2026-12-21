@@ -1,0 +1,36 @@
+---
+/** The full "What's new" log, grouped by year. */
+import WhatsNew from '../components/WhatsNew.astro';
+import Base from '../layouts/Base.astro';
+import { getUpdates } from '../lib/content';
+
+const updates = await getUpdates();
+const years = [...new Set(updates.map((u) => u.data.date.getUTCFullYear()))];
+---
+
+<Base title="What’s new" description="Every change to this homepage, newest first." pageType="CollectionPage">
+  <div class="wrap whats-new">
+    <h1>What’s new</h1>
+    <p class="lede">Every change to this site, newest first. The latest few also scroll past under the masthead.</p>
+    {
+      years.map((year, i) => (
+        <section aria-labelledby={`log-${year}`}>
+          <h2 id={`log-${year}`} class="section-head">
+            {year}
+          </h2>
+          <WhatsNew entries={updates.filter((u) => u.data.date.getUTCFullYear() === year)} markNewest={i === 0} />
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .whats-new section {
+    max-width: var(--measure);
+  }
+
+  .whats-new section + section {
+    margin-top: var(--space-xl);
+  }
+</style>

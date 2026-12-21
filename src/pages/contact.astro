@@ -1,0 +1,62 @@
+---
+/**
+ * Contact: no guestbook, just email. The text lives in
+ * src/content/pages/contact.md; the address comes from site.config.ts.
+ */
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getPage } from '../lib/content';
+import { site } from '../site.config';
+
+const page = await getPage('contact');
+const { Content } = await render(page);
+const email = site.author.email;
+---
+
+<Base
+  title={page.data.title}
+  description={page.data.description}
+  body={page.body}
+  noindex={page.data.noindex}
+  pageType="ContactPage"
+>
+  <div class="wrap">
+    <h1>{page.data.heading ?? page.data.title}</h1>
+    <div class="contact">
+      <div class="prose">
+        <Content />
+      </div>
+      {
+        email && (
+          <div class="panel contact__card">
+            <h2>E-mail</h2>
+            <p>
+              <a href={`mailto:${email}`}>{email}</a>
+            </p>
+            <p class="meta">Plain text is fine. Attachments are fine too, within reason.</p>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</Base>
+
+<style>
+  .contact {
+    display: grid;
+    gap: var(--space-lg);
+    margin-top: var(--space-md);
+  }
+
+  .contact__card a {
+    font-size: var(--text-md);
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 56rem) {
+    .contact {
+      grid-template-columns: minmax(0, 1fr) minmax(0, var(--sidebar));
+      align-items: start;
+    }
+  }
+</style>

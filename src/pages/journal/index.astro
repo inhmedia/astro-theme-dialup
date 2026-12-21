@@ -1,0 +1,56 @@
+---
+/** The journal, grouped by year. */
+import Base from '../../layouts/Base.astro';
+import { getJournal } from '../../lib/content';
+import { formatDate, isoDate } from '../../lib/format';
+import { withBase } from '../../lib/paths';
+
+const posts = await getJournal();
+const years = [...new Set(posts.map((p) => p.data.pubDate.getUTCFullYear()))];
+---
+
+<Base
+  title="Journal"
+  description="Notes from the workbench and the browser: repairs, web toys, and the occasional opinion."
+  pageType="CollectionPage"
+>
+  <div class="wrap journal">
+    <h1>Journal</h1>
+    <p class="lede">
+      Notes from the workbench and the browser, newest first. There’s an <a href={withBase('/rss.xml')}>RSS feed</a> if
+      you’d like them delivered.
+    </p>
+    {
+      years.map((year) => (
+        <section aria-labelledby={`year-${year}`}>
+          <h2 id={`year-${year}`} class="section-head">
+            {year}
+          </h2>
+          <ul class="index-list">
+            {posts
+              .filter((p) => p.data.pubDate.getUTCFullYear() === year)
+              .map((post) => (
+                <li>
+                  <a href={withBase(`/journal/${post.id}/`)}>{post.data.title}</a>
+                  <time class="meta" datetime={isoDate(post.data.pubDate)}>
+                    {formatDate(post.data.pubDate)}
+                  </time>
+                  {post.data.description && <p class="meta">{post.data.description}</p>}
+                </li>
+              ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .journal section {
+    max-width: var(--measure);
+  }
+
+  .journal section + section {
+    margin-top: var(--space-xl);
+  }
+</style>

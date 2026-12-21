@@ -1,0 +1,67 @@
+---
+/** One project in the portfolio grid. */
+import type { CollectionEntry } from 'astro:content';
+import { withBase } from '../lib/paths';
+import ProjectImage from './ProjectImage.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  /** Heading level for the title, so the outline stays in order. */
+  level?: 2 | 3;
+  priority?: boolean;
+}
+
+const { project, level = 2, priority = false } = Astro.props;
+const { title, year, description, image, imageAlt, pixelArt, tags } = project.data;
+const Heading = level === 2 ? 'h2' : 'h3';
+const href = withBase(`/projects/${project.id}/`);
+---
+
+<article class="project-card">
+  <ProjectImage
+    src={image}
+    alt={imageAlt}
+    pixelArt={pixelArt}
+    priority={priority}
+    sizes="(min-width: 60rem) 20rem, (min-width: 36rem) 45vw, 100vw"
+  />
+  <Heading class="project-card__title"><a href={href}>{title}</a></Heading>
+  <p class="project-card__meta">
+    <span class="stamp">{year}</span>
+    {tags.map((tag) => <span class="stamp project-card__tag">{tag}</span>)}
+  </p>
+  <p class="project-card__desc">{description}</p>
+</article>
+
+<style>
+  .project-card {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2xs);
+    min-width: 0;
+  }
+
+  .project-card__title {
+    margin-top: var(--space-3xs);
+    font-size: var(--text-md);
+  }
+
+  .project-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-xs);
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  .project-card__tag {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .project-card__desc {
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+</style>

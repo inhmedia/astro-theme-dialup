@@ -1,0 +1,39 @@
+---
+/** A row of 88x31 badges, the way homepages showed their friends and tools. */
+import type { BadgeConfig } from '../lib/badge';
+import Badge88x31 from './Badge88x31.astro';
+
+interface Props {
+  badges: BadgeConfig[];
+  label?: string;
+}
+
+const { badges, label = 'Badges' } = Astro.props;
+---
+
+{
+  badges.length > 0 && (
+    <ul class="badges" aria-label={label}>
+      {badges.map((badge) => (
+        <li>
+          <Badge88x31 badge={badge} />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .badges li {
+    line-height: 0;
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+/**
+ * The page shell: <head>, skip link, masthead, main, footer.
+ * Every page renders through this layout.
+ */
+import { Font } from 'astro:assets';
+import Footer from '../components/Footer.astro';
+import Masthead from '../components/Masthead.astro';
+import Seo, { type SeoProps } from '../components/Seo.astro';
+import { withBase } from '../lib/paths';
+import { site } from '../site.config';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+type Props = SeoProps;
+---
+
+<!doctype html>
+<html lang={site.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo {...Astro.props} />
+    <Font cssVariable="--font-silkscreen" preload />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="alternate" type="application/rss+xml" title={`${site.title}: journal`} href={withBase('/rss.xml')} />
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <a class="skip-link button" href="#content">Skip to content</a>
+    <Masthead />
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  main {
+    display: block;
+    padding-block: var(--space-lg) var(--space-2xl);
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>

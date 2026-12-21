@@ -1,0 +1,89 @@
+---
+/** One project: picture, write-up, and links to its neighbours. */
+import { render } from 'astro:content';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PrevNext from '../../components/PrevNext.astro';
+import ProjectImage from '../../components/ProjectImage.astro';
+import Base from '../../layouts/Base.astro';
+import { getProjects, neighbours } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, heading, description, year, url, image, imageAlt, pixelArt, tags, noindex } = project.data;
+const { prev, next } = neighbours(await getProjects(), project.id);
+const link = (p?: typeof prev) => (p ? { title: p.data.title, href: `/projects/${p.id}/` } : undefined);
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Projects', path: '/projects/' },
+  { name: title, path: `/projects/${project.id}/` },
+];
+---
+
+<Base
+  title={title}
+  description={description}
+  image={image}
+  imageAlt={imageAlt}
+  noindex={noindex}
+  article={{ type: 'CreativeWork', year, keywords: tags }}
+  breadcrumbs={crumbs}
+>
+  <div class="wrap">
+    <Breadcrumbs crumbs={crumbs} />
+    <article class="project">
+      <header class="project__head">
+        <h1>{heading ?? title}</h1>
+        <p class="project__meta">
+          <span class="stamp">{year}</span>
+          {tags.map((tag) => <span class="stamp">{tag}</span>)}
+        </p>
+      </header>
+      <figure class="project__figure">
+        <ProjectImage src={image} alt={imageAlt} pixelArt={pixelArt} priority sizes="(min-width: 44rem) 40rem, 100vw" />
+      </figure>
+      {
+        url && (
+          <p class="project__visit">
+            <a class="button" href={url}>
+              Visit the project <span aria-hidden="true">»</span>
+            </a>
+          </p>
+        )
+      }
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+    <PrevNext label="More projects" prev={link(prev)} next={link(next)} prevLabel="Previous project" nextLabel="Next project" />
+  </div>
+</Base>
+
+<style>
+  .project__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-xs);
+    margin: var(--space-xs) 0 0;
+    color: var(--color-muted);
+  }
+
+  .project__meta .stamp {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .project__figure {
+    max-width: 40rem;
+    margin: var(--space-lg) 0;
+  }
+
+  .project__visit {
+    margin: 0 0 var(--space-lg);
+  }
+</style>

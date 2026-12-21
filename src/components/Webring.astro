@@ -1,0 +1,72 @@
+---
+/**
+ * Webring block. Reads `webring` from site.config.ts and renders nothing
+ * when it's unset, or when none of its URLs are filled in.
+ */
+import { site } from '../site.config';
+
+const ring = site.webring;
+const show = Boolean(ring && (ring.home || ring.prev || ring.random || ring.next));
+---
+
+{
+  show && ring && (
+    <section class="panel webring" aria-labelledby="webring-heading">
+      <h2 id="webring-heading">Webring</h2>
+      <p>
+        {site.title} is part of {ring.home ? <a href={ring.home}>{ring.name}</a> : ring.name}
+        {ring.blurb ? `, ${ring.blurb}.` : '.'}
+      </p>
+      <ul class="webring__nav">
+        {ring.prev && (
+          <li>
+            <a class="button" href={ring.prev} aria-label="Previous site">
+              <span aria-hidden="true">«</span> Prev
+            </a>
+          </li>
+        )}
+        {ring.random && (
+          <li>
+            <a class="button" href={ring.random}>
+              Random<span class="visually-hidden"> site</span>
+            </a>
+          </li>
+        )}
+        {ring.next && (
+          <li>
+            <a class="button" href={ring.next}>
+              Next<span class="visually-hidden"> site</span> <span aria-hidden="true">»</span>
+            </a>
+          </li>
+        )}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .webring p {
+    font-size: var(--text-sm);
+  }
+
+  .webring__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Share the row evenly; if it ever has to wrap, rows still fill. */
+  .webring__nav li {
+    display: flex;
+    flex: 1 1 auto;
+  }
+
+  /* Tighter than the default button, so all three fit the sidebar on one row. */
+  .webring__nav .button {
+    flex: 1 1 auto;
+    padding-inline: var(--space-2xs);
+  }
+</style>

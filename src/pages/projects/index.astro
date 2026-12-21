@@ -1,0 +1,53 @@
+---
+/** "My projects": the portfolio grid. */
+import ProjectCard from '../../components/ProjectCard.astro';
+import Base from '../../layouts/Base.astro';
+import { getProjects } from '../../lib/content';
+
+const projects = await getProjects();
+---
+
+<Base
+  title="My projects"
+  description="Old computers brought back and small web toys built from scratch, newest first."
+  pageType="CollectionPage"
+>
+  <div class="wrap">
+    <h1>My projects</h1>
+    <p class="lede">
+      Machines I’ve brought back and things I’ve built for the web, newest first. Each one has a page with the
+      details.
+    </p>
+    <ul class="project-grid">
+      {
+        projects.map((project, i) => (
+          <li>
+            <ProjectCard project={project} priority={i === 0} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .project-grid {
+    display: grid;
+    gap: var(--space-xl) var(--space-lg);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 36rem) {
+    .project-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .project-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>
