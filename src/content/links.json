@@ -2,93 +2,93 @@
   {
     "id": "restoration",
     "title": "Restoration and repair",
-    "intro": "Background reading for anyone about to open up an old machine.",
+    "intro": "Background reading on repairing old machines.",
     "items": [
       {
         "title": "Capacitor plague",
         "url": "https://en.wikipedia.org/wiki/Capacitor_plague",
-        "note": "Why so many boards from the early 2000s bulge, leak and die."
+        "note": "Why many boards from the early 2000s have capacitors that bulge and leak."
       },
       {
         "title": "Electrolytic capacitor",
         "url": "https://en.wikipedia.org/wiki/Electrolytic_capacitor",
-        "note": "How the part that fails most often actually works."
+        "note": "How electrolytic capacitors work. They are the part that fails most often."
       },
       {
         "title": "Soldering",
         "url": "https://en.wikipedia.org/wiki/Soldering",
-        "note": "A sober overview, including the safety section people skip."
+        "note": "An overview of soldering, with a section on safety."
       },
       {
         "title": "Retrocomputing",
         "url": "https://en.wikipedia.org/wiki/Retrocomputing",
-        "note": "A fair map of the hobby, and a good rabbit hole of related articles."
+        "note": "An overview of the hobby, with links to related articles."
       }
     ]
   },
   {
     "id": "archives",
     "title": "Archives and manuals",
-    "intro": "Where old software and paperwork go to be kept, not just stored.",
+    "intro": "Collections of old software, manuals and web pages.",
     "items": [
       {
         "title": "Internet Archive: software library",
         "url": "https://archive.org/details/software",
-        "note": "Disk images and installers, many of them runnable in the browser."
+        "note": "Disk images and installers. Many of them run in the browser."
       },
       {
         "title": "Internet Archive: manuals",
         "url": "https://archive.org/details/manuals",
-        "note": "Scanned manuals. I check here before guessing at a jumper setting."
+        "note": "Scanned manuals. I use them to look up jumper settings."
       },
       {
         "title": "Wayback Machine",
         "url": "https://web.archive.org/",
-        "note": "Old versions of web pages, including plenty of homepages like this one."
+        "note": "Old versions of web pages, including personal homepages."
       },
       {
         "title": "Floppy disk",
         "url": "https://en.wikipedia.org/wiki/Floppy_disk",
-        "note": "Formats, densities and why your drive can’t read that other disk."
+        "note": "Disk formats and densities, and why a drive can’t read every disk."
       }
     ]
   },
   {
     "id": "old-web",
     "title": "The old web",
-    "intro": "The history behind the buttons, rings and counters.",
+    "intro": "The history of buttons, webrings and hit counters.",
     "items": [
       {
         "title": "Webring",
         "url": "https://en.wikipedia.org/wiki/Webring",
-        "note": "How sites linked into loops before search engines got good."
+        "note": "How sites were linked together in a loop."
       },
       {
         "title": "GeoCities",
         "url": "https://en.wikipedia.org/wiki/GeoCities",
-        "note": "Where a great many first homepages lived, until it closed in 2009."
+        "note": "A hosting service for homepages that closed in 2009."
       },
       {
         "title": "Web banner",
         "url": "https://en.wikipedia.org/wiki/Web_banner",
-        "note": "The ad sizes that gave us the 88×31 button."
+        "note": "The ad sizes the 88×31 button came from."
       },
       {
         "title": "Web counter",
         "url": "https://en.wikipedia.org/wiki/Web_counter",
-        "note": "Why there isn’t one on this site."
+        "note": "The history of hit counters on web pages."
       },
       {
         "title": "Link rot",
         "url": "https://en.wikipedia.org/wiki/Link_rot",
-        "note": "The reason I check this page every few months."
+        "note": "Links that have stopped working."
       }
     ]
   },
   {
     "id": "making-pages",
     "title": "Making web pages",
-    "intro": "Reference I keep open while working on this site.",
+    "intro": "Reference pages I use while working on this site.",
     "items": [
       {
         "title": "MDN: HTML",
@@ -98,39 +98,39 @@
       {
         "title": "W3C Markup Validation Service",
         "url": "https://validator.w3.org/",
-        "note": "Still the quickest way to find the tag you forgot to close."
+        "note": "Checks a page for HTML mistakes such as unclosed tags."
       },
       {
         "title": "Web Content Accessibility Guidelines",
         "url": "https://www.w3.org/WAI/standards-guidelines/wcag/",
-        "note": "What a page needs so everyone can use it."
+        "note": "What a page needs so that everyone can use it."
       },
       {
         "title": "Ordered dithering",
         "url": "https://en.wikipedia.org/wiki/Ordered_dithering",
-        "note": "The trick behind Dither Booth and every thumbnail on this site."
+        "note": "The method used in Dither Booth and in every thumbnail on this site."
       }
     ]
   },
   {
     "id": "reading",
     "title": "Reading",
-    "intro": "Longer things, for evenings when nothing on the bench needs me.",
+    "intro": "Longer articles and books.",
     "items": [
       {
         "title": "As We May Think",
         "url": "https://en.wikipedia.org/wiki/As_We_May_Think",
-        "note": "Vannevar Bush’s 1945 essay imagining linked documents, decades early."
+        "note": "Vannevar Bush’s 1945 essay about linked documents."
       },
       {
         "title": "Hypertext",
         "url": "https://en.wikipedia.org/wiki/Hypertext",
-        "note": "Where the idea of a link came from."
+        "note": "The history of linked text."
       },
       {
         "title": "Project Gutenberg",
         "url": "https://www.gutenberg.org/",
-        "note": "Free public-domain books, in plain formats that will outlast us all."
+        "note": "Free public-domain books in plain formats."
       }
     ]
   }

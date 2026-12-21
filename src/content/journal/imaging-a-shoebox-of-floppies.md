@@ -1,27 +1,27 @@
 ---
-title: Notes from imaging a shoebox of floppies
-description: "What I learned reading a box of old 3.5-inch disks: image first, retry slowly, and clean anything with mold before it touches a drive."
+title: Notes on imaging old floppy disks
+description: How to image old 3.5-inch disks, retry bad sectors and deal with mold.
 pubDate: 2026-04-02
 updatedDate: 2026-04-20
 tags: [archiving, floppies]
 ---
 
-These are my notes from [the shoebox project](/projects/shoebox-floppies/), written down so I don’t have to relearn them next time.
+These are my notes from [imaging a neighbor’s shoebox of floppies](/projects/shoebox-floppies/).
 
-## Image first, open later
+## Make an image first
 
-Never open files straight off an old disk. Make a raw image of the whole disk first, then work from the image. Every read wears the disk a little, and an old disk may only have a few reads left in it.
+Never open files straight off an old disk. Make a raw image of the whole disk first, then work from the image. Every read wears the disk a little, and an old disk may only have a few reads left.
 
-## Slow retries beat fast ones
+## Retrying bad sectors
 
-When a sector won’t read, the tempting thing is to retry until it works. It’s better to let the drive rest, clean the heads, and try again later. A few disks that failed on the first day read fine a week later.
+When a sector won’t read, let the drive rest, clean the heads and try again later. A few disks that failed on the first day read fine a week later.
 
-## Look before you insert
+## Checking for mold
 
 Hold each disk up to a light and slide the shutter back. White or grey spots on the surface are mold. A moldy disk can contaminate the drive heads and then every disk that follows. Clean it first or set it aside.
 
-## Keep the labels
+## Photographing the labels
 
-The handwritten labels turned out to matter as much as the data. I photographed every label and kept the photo next to its disk image, so nothing gets separated from its name.
+I photographed every handwritten label and kept the photo next to its disk image. The family asked afterwards which disk was whose.
 
-*Updated April 20 with the note about labels, after the family asked which disk was whose.*
+*Updated April 20 with the note about labels.*

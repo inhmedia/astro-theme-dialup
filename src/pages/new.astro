@@ -8,10 +8,10 @@ const updates = await getUpdates();
 const years = [...new Set(updates.map((u) => u.data.date.getUTCFullYear()))];
 ---
 
-<Base title="What’s new" description="Every change to this homepage, newest first." pageType="CollectionPage">
+<Base title="What’s new" description="Changes to this homepage, newest first." pageType="CollectionPage">
   <div class="wrap whats-new">
     <h1>What’s new</h1>
-    <p class="lede">Every change to this site, newest first. The latest few also scroll past under the masthead.</p>
+    <p class="lede">Changes to this site, newest first. The latest few also scroll under the masthead.</p>
     {
       years.map((year, i) => (
         <section aria-labelledby={`log-${year}`}>

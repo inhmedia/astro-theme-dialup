@@ -1,6 +1,6 @@
 ---
 /**
- * Contact: no guestbook, just email. The text lives in
+ * Contact, by email. The text lives in
  * src/content/pages/contact.md; the address comes from site.config.ts.
  */
 import { render } from 'astro:content';
@@ -33,7 +33,7 @@ const email = site.author.email;
             <p>
               <a href={`mailto:${email}`}>{email}</a>
             </p>
-            <p class="meta">Plain text is fine. Attachments are fine too, within reason.</p>
+            <p class="meta">Plain text is fine, and so are attachments, within reason.</p>
           </div>
         )
       }

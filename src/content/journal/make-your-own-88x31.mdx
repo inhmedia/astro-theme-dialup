@@ -1,38 +1,38 @@
 ---
 title: Make your own 88x31 button
-description: The tiny 88 by 31 pixel buttons that homepages traded with each other, and how to make one for your own site.
+description: How to make an 88 by 31 pixel button for your own site, like the ones homepages traded with each other.
 pubDate: 2026-12-12
 tags: [web, how-to]
 ---
 import Badge88x31 from '../../components/Badge88x31.astro';
 
-In the late nineties, homepages linked to each other with small rectangular buttons, almost always exactly 88 pixels wide and 31 tall. You’d see a row of them at the bottom of a page: the browser it was made for, the editor it was written in, the webring it belonged to, the friends whose sites you liked.
+In the late nineties, homepages linked to each other with small rectangular buttons, almost always exactly 88 pixels wide and 31 tall. A row of them at the bottom of a page linked to the browser it was made for, the editor it was written in, its webring and friends’ sites.
 
-This site has its own. It’s at the bottom of every page and in the “Link to me” box on the [front page](/).
+This is the button for this site. The code for it is in the “Link to me” box on the [front page](/).
 
 <Badge88x31 badge={{ tag: 'WB', label: 'WREN’S BENCH', sublabel: 'OLD COMPUTERS', colors: { bg: 'web-navy', fg: 'web-yellow', tagBg: 'web-yellow', tagFg: 'web-navy' } }} linked={false} />
 
-## Why the size stuck
+## Where the size comes from
 
-The size comes from the standard banner ad sizes of the time, where 88×31 was the smallest. It fits in a sidebar or a footer without crowding anything. Hobbyists borrowed it, and because everyone used the same size, a wall of buttons always lined up.
+88×31 was the smallest of the standard banner ad sizes of the time. A button that size fits in a sidebar or a footer. Hobbyists borrowed the size, and because everyone used it, the buttons lined up in rows.
 
 ## Making one
 
-The rules are loose, but the good ones share a few habits:
+To make one for your own site:
 
-1. **Use two short lines at most.** At 88×31 there’s room for about fifteen small capitals per line.
-2. **Draw the text pixel by pixel**, or use a pixel font at its intended size. Smooth fonts turn to mush at this scale.
-3. **Give it an edge.** A one-pixel border and a lighter top-left edge make it look like a button.
-4. **Pick two colors that contrast.** Navy and yellow, teal and white, maroon and white.
+1. Use two short lines of text at most. There’s room for about fifteen small capitals per line.
+2. Draw the text pixel by pixel, or use a pixel font at its intended size. Smooth fonts blur at this scale.
+3. Add a one-pixel border and a lighter top-left edge so it looks like a button.
+4. Pick two colors that contrast, such as navy and yellow or teal and white.
 
 Here are a few made the same way:
 
 <div class="badge-row">
   <Badge88x31 badge={{ label: 'CAPACITORS', sublabel: 'REPLACED', colors: { bg: 'web-teal', fg: 'web-white' } }} />
-  <Badge88x31 badge={{ tag: 'NEW', label: 'PAGE', sublabel: 'EVERY MONTH', colors: { bg: 'web-silver', fg: 'web-black', tagBg: 'web-maroon', tagFg: 'web-yellow' } }} />
+  <Badge88x31 badge={{ tag: 'NEW', label: 'PAGE', sublabel: 'EVERY MONTH', alt: 'NEW PAGE EVERY MONTH', colors: { bg: 'web-silver', fg: 'web-black', tagBg: 'web-maroon', tagFg: 'web-yellow' } }} />
   <Badge88x31 badge={{ label: 'SOLDER', colors: { bg: 'web-olive', fg: 'web-white' } }} />
 </div>
 
-## Sharing yours
+## Sharing your button
 
-Put the image on your own site and offer the HTML for others to copy, with a link back to you. That’s the whole system. Nobody tracks it and nobody ranks it. A button on someone else’s page means they liked your site enough to say so.
+Put the image on your own site and offer the HTML for others to copy, with a link back to you.

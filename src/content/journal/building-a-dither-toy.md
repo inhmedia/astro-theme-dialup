@@ -1,15 +1,15 @@
 ---
-title: Building a dither toy in an evening
-description: How Dither Booth fakes shades with four colors, using a 4x4 threshold matrix and a canvas.
+title: Ordered dithering in Dither Booth
+description: How Dither Booth imitates shades with only four colors, using a 4x4 threshold matrix and a canvas.
 pubDate: 2026-03-08
 tags: [web toy, code]
 ---
 
-[Dither Booth](/projects/dither-booth/) turns a photo into a four-color print. The interesting part is about twenty lines long.
+[Dither Booth](/projects/dither-booth/) turns a photo into a four-color print. The dithering takes fewer than twenty lines of code.
 
-## The idea
+## How ordered dithering works
 
-With only four colors, most pixels in a photo fall between two of them. Rounding every pixel to the nearest color gives flat blotches. Ordered dithering rounds up or down depending on the pixel’s position, using a small grid of thresholds. Over an area, the mix of the two colors reads as the shade in between.
+With only four colors, most pixels in a photo fall between two of them. Rounding every pixel to the nearest color gives flat blotches. Ordered dithering uses a small grid of thresholds to round each pixel up or down depending on its position. Over an area, the mix of the two colors reads as the shade in between.
 
 ## The code
 
@@ -32,8 +32,8 @@ function ditherPixel(value, x, y, levels) {
 }
 ```
 
-The rest is plumbing: draw the photo to a canvas, read the pixels with `getImageData`, convert each one to a brightness, run it through `ditherPixel`, and write the palette color back.
+The rest of the script draws the photo to a canvas, reads the pixels with `getImageData`, converts each one to a brightness, runs it through `ditherPixel` and writes the palette color back.
 
 ## What I’d change
 
-Brightness alone ignores color, so reds and greens of the same brightness come out identical. A version that dithers each channel would fix it, at the cost of more speckle. For now the four-color look is the point, and I’ve stopped fiddling.
+Brightness alone ignores color, so reds and greens of the same brightness come out identical. A version that dithers each channel would fix that but add more speckle.

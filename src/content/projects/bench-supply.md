@@ -1,6 +1,6 @@
 ---
-title: A bench supply in a dead ATX case
-description: An adjustable bench power supply, built into the case of a computer that didn’t make it.
+title: Bench power supply in an ATX case
+description: An adjustable bench power supply built into the case of a small desktop whose board had died.
 year: 2025
 image: ../../assets/projects/bench-supply.png
 imageAlt: Pixel drawing of a grey bench power supply with a red “12.0” display, two black knobs labeled V and A, and red, black and green terminals.
@@ -8,10 +8,10 @@ pixelArt: true
 tags: [hardware, build]
 ---
 
-Testing a board outside its case means feeding it power from somewhere. For years that was a tangle of crocodile clips on an old computer power supply. This replaces the tangle.
+Testing a board outside its case means feeding it power from somewhere. For years I used crocodile clips on an old computer power supply. This bench supply replaces them.
 
-Inside is an adjustable supply module with a voltage and current limit, mounted in the case of a small desktop whose board had died. The front panel has a display, two knobs, three terminals and a proper power switch.
+Inside is an adjustable supply module with a voltage and current limit, mounted in the case of a small desktop whose board had died. The front panel has a display, two knobs, three terminals and a power switch.
 
-The current limit is the important part. When I connect a board I don’t trust, I set the limit low first. If something is shorted, the supply gives up instead of the board.
+When I connect a board I don’t trust, I set the current limit low first. If something is shorted, the supply can’t deliver enough current to cook the board.
 
-A word of caution if you want to build one: the mains side is the dangerous part. Use a module that comes enclosed, and if you’re not sure about the wiring, ask someone who is.
+The mains side is the dangerous part of building one. Use a module that comes enclosed, and if you’re not sure about the wiring, ask someone who is.

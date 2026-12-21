@@ -11,14 +11,14 @@ const years = [...new Set(posts.map((p) => p.data.pubDate.getUTCFullYear()))];
 
 <Base
   title="Journal"
-  description="Notes from the workbench and the browser: repairs, web toys, and the occasional opinion."
+  description="Notes on repairing old computers, building web toys and making web pages."
   pageType="CollectionPage"
 >
   <div class="wrap journal">
     <h1>Journal</h1>
     <p class="lede">
-      Notes from the workbench and the browser, newest first. There’s an <a href={withBase('/rss.xml')}>RSS feed</a> if
-      you’d like them delivered.
+      Notes on repairs, web toys and making web pages, newest first.
+      There’s also an <a href={withBase('/rss.xml')}>RSS feed</a>.
     </p>
     {
       years.map((year) => (

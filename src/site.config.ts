@@ -81,9 +81,9 @@ export interface SiteConfig {
 
 export const site: SiteConfig = {
   title: 'Wren’s Bench',
-  tagline: 'Old computers, brought back. Small web toys, built from scratch.',
+  tagline: 'Repairing old computers and making small web toys',
   description:
-    'The homepage of Wren Halvorsen: restoration notes on old computers, small web toys, a journal, and a page of links worth keeping.',
+    'The homepage of Wren Halvorsen, with restoration notes on old computers, small web toys, a journal and a page of links.',
   url: 'https://wrensbench.example',
   locale: 'en-US',
   author: {
